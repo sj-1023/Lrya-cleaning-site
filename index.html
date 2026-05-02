@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lyra — Residential Cleaning, Halifax</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Geist:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Tokens ── */
+    :root {
+      --bg:            #FAFAF8;
+      --surface:       #F3F2EE;
+      --border:        #E4E2DC;
+      --accent:        #6B8F71;
+      --accent-light:  #EAF0EB;
+      --ink:           #1C1C1A;
+      --muted:         #6E6D68;
+      --faint:         #9B9A95;
+      --font-serif:    'Lora', Georgia, serif;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --max:           860px;
+      --radius-pill:   100px;
+      --radius-sm:     10px;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.7;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Wrapper ── */
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 20px; }
+    }
+
+    /* ────────────────────────────────
+       NAV
+    ──────────────────────────────── */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 24px;
+    }
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: -0.3px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-link {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 400;
+      transition: color 0.18s ease;
+    }
+    .nav-link:hover { color: var(--ink); }
+    .nav-cta {
+      font-size: 14px;
+      font-weight: 500;
+      color: #fff;
+      background: var(--accent);
+      border-radius: var(--radius-pill);
+      padding: 8px 20px;
+      transition: background 0.18s ease, opacity 0.18s ease;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+    @media (max-width: 480px) {
+      .nav-links { gap: 16px; }
+      .nav-link { display: none; }
+    }
+
+    /* ────────────────────────────────
+       HERO
+    ──────────────────────────────── */
+    .hero {
+      padding: 96px 0 88px;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-variant: small-caps;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      color: var(--faint);
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUp 0.6s ease forwards;
+      animation-delay: 0.1s;
+    }
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(38px, 6vw, 62px);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+      margin-bottom: 28px;
+      max-width: 640px;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUp 0.6s ease forwards;
+      animation-delay: 0.22s;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 520px;
+      line-height: 1.65;
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUp 0.6s ease forwards;
+      animation-delay: 0.36s;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUp 0.6s ease forwards;
+      animation-delay: 0.48s;
+    }
+    .btn-primary {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 13px 28px;
+      cursor: pointer;
+      transition: opacity 0.18s ease, transform 0.15s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+    .btn-ghost {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.18s ease;
+    }
+    .btn-ghost:hover { color: var(--ink); }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ────────────────────────────────
+       DIVIDER
+    ──────────────────────────────── */
+    .rule {
+      border: none;
+      height: 1px;
+      background: var(--border);
+      margin: 0;
+    }
+
+    /* ────────────────────────────────
+       SERVICES
+    ──────────────────────────────── */
+    .services {
+      padding: 80px 0;
+    }
+    .section-label {
+      font-size: 11.5px;
+      font-variant: small-caps;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      color: var(--faint);
+      margin-bottom: 48px;
+      font-family: var(--font-sans);
+    }
+    .services-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+    }
+    .service-col {
+      padding: 0 40px 0 0;
+    }
+    .service-col + .service-col {
+      padding: 0 40px 0 40px;
+      border-left: 1px solid var(--border);
+    }
+    .service-col:last-child {
+      padding: 0 0 0 40px;
+    }
+    .service-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: block;
+    }
+    .service-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .service-desc {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.65;
+    }
+    @media (max-width: 660px) {
+      .services-cols {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .service-col {
+        padding: 32px 0 !important;
+        border-left: none !important;
+        border-top: 1px solid var(--border);
+      }
+      .service-col:first-child {
+        border-top: none;
+        padding-top: 0 !important;
+      }
+    }
+
+    /* ────────────────────────────────
+       ABOUT
+    ──────────────────────────────── */
+    .about {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 0;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .about-avatar {
+      width: 120px;
+      height: 120px;
+      background: var(--accent-light);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-avatar-letter {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 56px;
+      font-weight: 400;
+      color: var(--accent);
+      line-height: 1;
+      user-select: none;
+    }
+    .about-label {
+      font-size: 11.5px;
+      font-variant: small-caps;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      color: var(--faint);
+      margin-bottom: 24px;
+      font-family: var(--font-sans);
+      display: block;
+    }
+    .about-text p {
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.75;
+    }
+    .about-text p + p {
+      margin-top: 14px;
+    }
+    @media (max-width: 600px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+
+    /* ────────────────────────────────
+       CONTACT
+    ──────────────────────────────── */
+    .contact {
+      padding: 88px 0;
+    }
+    .contact-inner {
+      max-width: 580px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .contact-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 14px;
+      letter-spacing: -0.3px;
+    }
+    .contact-sub {
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 40px;
+      line-height: 1.65;
+    }
+    .contact-form {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 500px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-group label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--faint);
+      letter-spacing: 0.3px;
+      font-family: var(--font-sans);
+    }
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .field-group input::placeholder,
+    .field-group textarea::placeholder {
+      color: var(--faint);
+    }
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(107, 143, 113, 0.12);
+    }
+    .field-group textarea {
+      resize: vertical;
+      min-height: 108px;
+    }
+    .select-wrap {
+      position: relative;
+    }
+    .select-wrap::after {
+      content: "▾";
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--faint);
+      pointer-events: none;
+      font-size: 12px;
+    }
+    .form-footer {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .btn-submit {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 13px 28px;
+      cursor: pointer;
+      transition: opacity 0.18s ease, transform 0.15s ease;
+    }
+    .btn-submit:hover { opacity: 0.85; transform: translateY(-1px); }
+    .form-direct {
+      font-size: 14px;
+      color: var(--faint);
+    }
+    .form-direct a {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      transition: color 0.18s ease;
+    }
+    .form-direct a:hover { color: var(--ink); }
+
+    /* Success state */
+    .form-success {
+      display: none;
+      background: var(--accent-light);
+      border-radius: var(--radius-sm);
+      padding: 40px 32px;
+      text-align: center;
+    }
+    .form-success.visible { display: block; }
+    .form-success p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 20px;
+      color: var(--accent);
+      line-height: 1.5;
+    }
+
+    /* ────────────────────────────────
+       FOOTER
+    ──────────────────────────────── */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-name {
+      font-size: 13px;
+      color: var(--faint);
+      font-weight: 400;
+    }
+    .footer-copy {
+      font-size: 13px;
+      color: var(--faint);
+    }
+
+    /* ────────────────────────────────
+       FADE-IN ON SCROLL
+    ──────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="site-nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="nav-logo">Lyra</a>
+    <div class="nav-links">
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-cta">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">Residential cleaning &middot; Halifax, NS</p>
+    <h1 class="hero-headline">A clean home, done with <em>care.</em></h1>
+    <p class="hero-sub">I'm Lyra. I clean homes around Halifax on my own — no crew, no upsells, just me showing up and doing it properly.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book a clean</a>
+      <a href="#services" class="btn-ghost">See what I offer &darr;</a>
+    </div>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- ── SERVICES ── -->
+<section class="services" id="services">
+  <div class="wrap">
+    <p class="section-label reveal">What I do</p>
+    <div class="services-cols">
+      <div class="service-col reveal">
+        <span class="service-num">01</span>
+        <h3 class="service-title">Regular cleans</h3>
+        <p class="service-desc">Weekly, bi-weekly, or monthly — whatever keeps things manageable. Consistent, low-maintenance, and always the same person at the door.</p>
+      </div>
+      <div class="service-col reveal">
+        <span class="service-num">02</span>
+        <h3 class="service-title">Deep cleans</h3>
+        <p class="service-desc">Top-to-bottom. Baseboards, inside appliances, behind things. A proper reset when the space needs more than a regular tidy.</p>
+      </div>
+<!-- service col removed -->
+    </div>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- ── ABOUT ── -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <div class="about-avatar">
+          <span class="about-avatar-letter">L</span>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <span class="about-label">A bit about me</span>
+        <p>I started cleaning homes because I was good at it and found I actually enjoyed it — there's something satisfying about leaving a space better than you found it. What began as helping out friends turned into a proper thing, and I've been doing it on my own ever since.</p>
+        <p>This isn't a franchise or an agency. It's just me. That means you know who's coming, I know your space, and I take the same care every time. No crews, no randomness.</p>
+        <p>I'm detail-oriented, I show up when I say I will, and I work around your schedule. I'm based in Halifax and happy to travel around the area — just reach out and we'll figure it out.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-inner">
+      <p class="section-label reveal">Get in touch</p>
+      <h2 class="contact-heading reveal">Let's find a time that works for you.</h2>
+      <p class="contact-sub reveal">Fill out the form and I'll get back to you within a day or two. No pressure, no commitment.</p>
+
+      <div id="form-wrap">
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="field-group">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" placeholder="Jane" autocomplete="name" />
+            </div>
+            <div class="field-group">
+              <label for="contact-info">Phone or email</label>
+              <input type="text" id="contact-info" name="contact-info" placeholder="your@email.com" autocomplete="email" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="service">What do you need?</label>
+            <div class="select-wrap">
+              <select id="service" name="service">
+                <option value="" disabled selected>Pick one&hellip;</option>
+                <option value="regular">Regular clean</option>
+                <option value="deep">Deep clean</option>
+                <option value="notsure">Not sure yet</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="message">Anything else</label>
+            <textarea id="message" name="message" placeholder="Apartment size, pets, anything tricky — whatever feels relevant."></textarea>
+          </div>
+          <div class="form-footer">
+            <button type="submit" class="btn-submit">Send it &rarr;</button>
+            <p class="form-direct">Or reach me directly at <a href="mailto:lyra@example.com">lyra@example.com</a></p>
+          </div>
+        </form>
+
+        <div class="form-success" id="form-success">
+          <p>Thanks &mdash; I'll be in touch soon.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span class="footer-name">Lyra &middot; Halifax, NS</span>
+    <span class="footer-copy">&copy; 2025</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Form submit
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('form-success').classList.add('visible');
+  });
+</script>
+
+</body>
+</html>
